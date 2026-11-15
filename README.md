@@ -18,3 +18,10 @@ Application console simple réalisée en Python permettant de gérer une liste d
 ## Exécution dans VS Code
 1. Ouvrir le fichier `main.py` dans Visual Studio Code.
 2. Cliquer sur le bouton **Run Python File** (icône ▶️ en haut à droite de l'éditeur).
+
+## Auteurs
+- [Ton Nom et Prénom]
+- [Nom et Prénom de ton binôme]
+
+
+
