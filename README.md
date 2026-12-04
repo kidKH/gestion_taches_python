@@ -4,10 +4,13 @@
 Application console simple réalisée en Python permettant de gérer une liste de tâches quotidiennes.
 
 ## Fonctionnalités
-- **1 – Ajouter une tâche** : Ajoute une nouvelle tâche (refuse les titres vides).
-- **2 – Afficher les tâches** : Affiche toutes les tâches enregistrées avec leur numéro.
-- **3 – Rechercher une tâche** : Recherche des tâches à partir d'un mot-clé.
-- **0 – Quitter** : Ferme l'application.
+- **1 – Ajouter une tâche : Ajoute une nouvelle tâche (refuse les titres vides).
+- **2 – Afficher les tâches : Affiche toutes les tâches enregistrées avec leur numéro.
+- **3 – Rechercher une tâche : Recherche des tâches à partir d'un mot-clé.
+- **4 - Modifier une tâche : modifie le titre d'une tâche existante par son numéro.
+- **5 - Supprimer une tâche : supprime une tâche après confirmation.
+- **6 - Marquer comme terminée : affiche l'état (À faire / Terminée) et marque une tâche comme terminée.
+- **0 – Quitter : Ferme l'application.
 
 ## Étapes réalisées
 1. Création du menu principal et de l'ajout de tâches dans `main.py`.
