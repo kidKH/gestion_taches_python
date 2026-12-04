@@ -1,14 +1,18 @@
 def afficher_menu():
     print("\n=== GESTION DES TÂCHES ===")
-    print("1. Ajouter une tâche   2. Afficher   3. Rechercher   0. Quitter")
+    print("1. Ajouter une tâche      2. Afficher         3. Rechercher")
+    print("4. Modifier une tâche     5. Supprimer        6. Marquer terminée")
+    print("0. Quitter")
+
 
 def ajouter_tache(taches):
     titre = input("Titre de la tâche : ").strip()
     if titre == "":
         print("Erreur : le titre ne peut pas être vide.")
     else:
-        taches.append(titre)
+        taches.append({"titre": titre, "terminee": False})
         print("Tâche ajoutée avec succès.")
+
 
 def afficher_taches(taches):
     if len(taches) == 0:
@@ -16,7 +20,9 @@ def afficher_taches(taches):
     else:
         print("\n--- Liste des tâches ---")
         for i, tache in enumerate(taches, start=1):
-            print(f"{i}. {tache}")
+            etat = "Terminée" if tache["terminee"] else "À faire"
+            print(f"{i}. {tache['titre']} [{etat}]")
+
 
 def rechercher_tache(taches):
     if len(taches) == 0:
@@ -29,11 +35,13 @@ def rechercher_tache(taches):
     trouve = False
     print("\n--- Résultats de recherche ---")
     for i, tache in enumerate(taches, start=1):
-        if mot_cle in tache.lower():
-            print(f"{i}. {tache}")
+        if mot_cle in tache["titre"].lower():
+            etat = "Terminée" if tache["terminee"] else "À faire"
+            print(f"{i}. {tache['titre']} [{etat}]")
             trouve = True
     if not trouve:
         print("Aucune tâche ne correspond à ce mot-clé.")
+
 
 def modifier_tache(taches):
     if len(taches) == 0:
@@ -69,7 +77,9 @@ def supprimer_tache(taches):
     if numero < 1 or numero > len(taches):
         print("Erreur : ce numéro de tâche n'existe pas.")
         return
-    confirmation = input(f"Confirmer la suppression de '{taches[numero - 1]['titre']}' (o/n) ? ").strip().lower()
+    confirmation = input(
+        f"Confirmer la suppression de '{taches[numero - 1]['titre']}' (o/n) ? "
+    ).strip().lower()
     if confirmation == "o":
         taches.pop(numero - 1)
         print("Tâche supprimée avec succès.")
@@ -92,8 +102,6 @@ def marquer_tache_terminee(taches):
         return
     taches[numero - 1]["terminee"] = True
     print("Tâche marquée comme terminée.")
-
-
 
 
 def main():
@@ -119,7 +127,6 @@ def main():
         else:
             print("Erreur : choix invalide. Veuillez entrer 1, 2, 3, 4, 5, 6 ou 0.")
 
+
 if __name__ == "__main__":
     main()
-
-
